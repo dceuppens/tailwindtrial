@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="{{ or site.Language.LanguageCode site.Language.Lang }}" dir="{{ or site.Language.LanguageDirection `ltr` }}">
+<head>
+  <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Dynamic title for SEO -->
+<title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ printf "%s | %s" .Title site.Title }}{{ end }}</title>
+<!-- Dynamic description for SEO -->
+<meta name="description" content="{{ if .IsHome }}{{ .Site.Params.description }}{{ else }}{{ .Params.description }}{{ end }}">
+
+{{- partialCached "head/favicon.html" . -}}
+{{- /* template "_internal/google_analytics.html" . */ -}}
+
+
+  {{ with (templates.Defer (dict "key" "global")) }}
+    {{ partial "css.html" . }}
+  {{ end }}
+</head>
+<body>
+  <header class="py-6 border-b">
+    {{- partial "header.html" . -}}
+  </header>
+  <main class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+    {{- block "main" . }}{{ end -}}
+  </main>
+  <footer class="bg-zinc-100 py-10 md:py-14">
+    {{- partial "footer.html" . -}}
+  </footer>
+  {{- partialCached "footer/js.html" . }}
+</body>
+</html>
